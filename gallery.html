@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101022">
+  <title>Gallery | Hello World</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #f5f3ff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101022; overflow-x: hidden; }
+    .sky { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; position: relative; isolation: isolate; background: radial-gradient(ellipse at 15% 15%, #37306b 0%, transparent 48%), radial-gradient(ellipse at 85% 85%, #173e58 0%, transparent 44%); }
+    .sky::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 85px, #c7baff, transparent); background-size: 120px 110px; }
+    main { width: min(100%, 760px); text-align: center; padding: clamp(30px, 6vw, 68px) 24px; border: 1px solid #ffffff29; border-radius: 32px; background: linear-gradient(145deg, #ffffff13, #ffffff06); box-shadow: 0 30px 90px #08081870, inset 0 1px #ffffff24; backdrop-filter: blur(18px); }
+    .planet { width: min(240px, 65%); display: block; margin: 0 auto 22px; overflow: visible; }
+    .orbit { transform-origin: 120px 100px; animation: float 7s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-7px) rotate(5deg); } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c5b8ff; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #a89aff; box-shadow: 0 0 14px #a89aff; }
+    h1 { margin: 15px 0 10px; font-size: clamp(48px, 10vw, 104px); letter-spacing: -.075em; line-height: 1.05; background: linear-gradient(100deg, #fff 15%, #c5b6ff 52%, #81e5f7 90%); color: transparent; background-clip: text; }
+    p { margin: 0 auto; max-width: 440px; color: #c1c1da; line-height: 1.7; font-size: clamp(15px, 2.4vw, 19px); }
+    button { margin-top: 28px; border: 1px solid #ffffff45; border-radius: 999px; padding: 13px 25px; background: linear-gradient(110deg, #7862dc, #486cb7); color: white; font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 8px 25px #6152ce40; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #7862dc70; }
+    button:focus-visible { outline: 3px solid #a4efff; outline-offset: 4px; }
+    footer { margin-top: 34px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #9999b6; }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+    .site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .site-nav a { color: #c1c1da; text-decoration: none; padding: 8px 15px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; background: #ffffff12; border-color: #ffffff30; }
+    a:focus-visible { outline: 3px solid #a4efff; outline-offset: 3px; }
+  
+    .action { display: inline-block; margin-top: 25px; color: #d1c5ff; }
+    form { max-width: 420px; margin: 22px auto 0; text-align: left; }
+    label { display: block; margin: 12px 0 6px; color: #d7d1ee; }
+    input, textarea { width: 100%; padding: 12px; border: 1px solid #ffffff35; border-radius: 12px; background: #10102288; color: white; font: inherit; }
+    form button { margin-top: 16px; }
+    form p { margin-top: 10px; font-size: 14px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 16px; margin-top: 28px; text-align: left; }
+    figure { margin: 0; border: 1px solid #ffffff25; border-radius: 18px; overflow: hidden; background: #ffffff08; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { padding: 14px; color: #e0d9ff; font-weight: 650; }
+  </style>
+</head>
+<body><div class="sky"><main><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html" aria-current="page">Gallery</a><a href="contact.html">Contact</a></nav><div class="eyebrow"><span class="dot"></span> Collection</div><h1>Gallery</h1><p>A small collection of cosmic studies in color and form.</p><section class="gallery" aria-label="Artwork collection"><figure><svg viewBox="0 0 200 140" role="img" aria-label="Violet Orbit abstract artwork"><defs><linearGradient id="g0" x2="1" y2="1"><stop stop-color="#ac88ff"/><stop offset="1" stop-color="#322464"/></linearGradient></defs><rect width="200" height="140" fill="#322464"/><circle cx="100" cy="70" r="32" fill="url(#g0)"/><ellipse cx="100" cy="70" rx="65" ry="17" transform="rotate(-22 100 70)" fill="none" stroke="#e0c7ff" stroke-width="4"/></svg><figcaption>Violet Orbit</figcaption></figure><figure><svg viewBox="0 0 200 140" role="img" aria-label="Solar Bloom abstract artwork"><defs><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#ffb16e"/><stop offset="1" stop-color="#6d2947"/></linearGradient></defs><rect width="200" height="140" fill="#6d2947"/><circle cx="100" cy="70" r="35" fill="url(#g1)"/><circle cx="100" cy="70" r="45" fill="none" stroke="#ffc788" stroke-dasharray="2 6" stroke-width="5"/></svg><figcaption>Solar Bloom</figcaption></figure><figure><svg viewBox="0 0 200 140" role="img" aria-label="Ocean Dunes abstract artwork"><defs><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#65e2df"/><stop offset="1" stop-color="#164661"/></linearGradient></defs><rect width="200" height="140" fill="#164661"/><path d="M0 95 Q45 45 95 87 T200 65 V140 H0Z" fill="url(#g2)"/><path d="M0 112 Q50 76 106 108 T200 93 V140 H0Z" fill="#287a98"/></svg><figcaption>Ocean Dunes</figcaption></figure></section><footer>Made for the web</footer></main></div></body></html>
