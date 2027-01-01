@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101022">
-  <title>Contact | Hello World</title>
+  <title>About | Hello World</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; color: #f5f3ff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101022; overflow-x: hidden; }
@@ -24,7 +24,7 @@
     footer { margin-top: 34px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #9999b6; }
     @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
-    .site-nav { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .site-nav a { color: #c1c1da; text-decoration: none; padding: 8px 15px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; background: #ffffff12; border-color: #ffffff30; }
     a:focus-visible { outline: 3px solid #a4efff; outline-offset: 3px; }
@@ -40,21 +40,13 @@
 <body>
   <div class="sky">
     <main>
-      <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
-      <div class="eyebrow"><span class="dot"></span> Contact</div>
-      <h1>Say hello</h1>
-      <p>Have a question or an idea? Start a conversation below.</p><form id="contact-form"><label for="subject">Subject</label><input id="subject" required placeholder="Your subject"><label for="body">Message</label><textarea id="body" required rows="4" placeholder="Write your message"></textarea><button type="submit">Open email draft ✦</button><p id="status" aria-live="polite"></p></form>
+      <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+      <div class="eyebrow"><span class="dot"></span> About</div>
+      <h1>About this space</h1>
+      <p>This little corner of the web celebrates simple ideas, colorful design, and the joy of saying hello.</p><p style="margin-top:16px">Explore the pages and make yourself at home.</p><a class="action" href="contact.html">Get in touch →</a>
       <footer>Made for the web</footer>
     </main>
   </div>
-  <script>
-    document.getElementById('contact-form').addEventListener('submit', event => {
-      event.preventDefault();
-      const subject = encodeURIComponent(document.getElementById('subject').value);
-      const body = encodeURIComponent(document.getElementById('body').value);
-      window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
-      document.getElementById('status').textContent = 'Choose a recipient in your email app.';
-    });
-  </script>
+  
 </body>
 </html>
