@@ -23,11 +23,17 @@
     button:focus-visible { outline: 3px solid #a4efff; outline-offset: 4px; }
     footer { margin-top: 34px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #9999b6; }
     @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+    .site-nav { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .site-nav a { color: #c1c1da; text-decoration: none; padding: 8px 15px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; background: #ffffff12; border-color: #ffffff30; }
+    a:focus-visible { outline: 3px solid #a4efff; outline-offset: 3px; }
   </style>
 </head>
 <body>
   <div class="sky">
     <main>
+      <nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
       <svg class="planet" viewBox="0 0 240 200" role="img" aria-label="A glowing ringed planet">
         <defs>
           <radialGradient id="globe" cx="30%" cy="25%" r="80%"><stop stop-color="#bdfaff"/><stop offset=".35" stop-color="#7898f3"/><stop offset=".7" stop-color="#7652cf"/><stop offset="1" stop-color="#30225c"/></radialGradient>
@@ -56,7 +62,7 @@
   </div>
   <script>
     const greetings = [
-      ["Hola, Mundi!", "A warm hello from the Spanish-speaking world."],
+      ["Hola, Mund!", "A warm hello from the Spanish-speaking world."],
       ["Bonjour, Monde!", "A little French greeting for your day."],
       ["Hallo, Welt!", "Greetings from the German-speaking world."],
       ["Hello, World!", "Welcome to your little corner of the internet."]
