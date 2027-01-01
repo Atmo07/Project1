@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101022">
+  <title>Hello World</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #f5f3ff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101022; overflow-x: hidden; }
+    .sky { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; position: relative; isolation: isolate; background: radial-gradient(ellipse at 15% 15%, #37306b 0%, transparent 48%), radial-gradient(ellipse at 85% 85%, #173e58 0%, transparent 44%); }
+    .sky::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 85px, #c7baff, transparent); background-size: 120px 110px; }
+    main { width: min(100%, 760px); text-align: center; padding: clamp(30px, 6vw, 68px) 24px; border: 1px solid #ffffff29; border-radius: 32px; background: linear-gradient(145deg, #ffffff13, #ffffff06); box-shadow: 0 30px 90px #08081870, inset 0 1px #ffffff24; backdrop-filter: blur(18px); }
+    .planet { width: min(240px, 65%); display: block; margin: 0 auto 22px; overflow: visible; }
+    .orbit { transform-origin: 120px 100px; animation: float 7s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-7px) rotate(5deg); } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c5b8ff; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #a89aff; box-shadow: 0 0 14px #a89aff; }
+    h1 { margin: 15px 0 10px; font-size: clamp(48px, 10vw, 104px); letter-spacing: -.075em; line-height: 1.05; background: linear-gradient(100deg, #fff 15%, #c5b6ff 52%, #81e5f7 90%); color: transparent; background-clip: text; }
+    p { margin: 0 auto; max-width: 440px; color: #c1c1da; line-height: 1.7; font-size: clamp(15px, 2.4vw, 19px); }
+    button { margin-top: 28px; border: 1px solid #ffffff45; border-radius: 999px; padding: 13px 25px; background: linear-gradient(110deg, #7862dc, #486cb7); color: white; font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 8px 25px #6152ce40; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #7862dc70; }
+    button:focus-visible { outline: 3px solid #a4efff; outline-offset: 4px; }
+    footer { margin-top: 34px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #9999b6; }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <main>
+      <svg class="planet" viewBox="0 0 240 200" role="img" aria-label="A glowing ringed planet">
+        <defs>
+          <radialGradient id="globe" cx="30%" cy="25%" r="80%"><stop stop-color="#bdfaff"/><stop offset=".35" stop-color="#7898f3"/><stop offset=".7" stop-color="#7652cf"/><stop offset="1" stop-color="#30225c"/></radialGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+          <clipPath id="sphere"><circle cx="120" cy="98" r="53"/></clipPath>
+          <linearGradient id="ring"><stop stop-color="#7ceaff"/><stop offset=".5" stop-color="#d5b8ff"/><stop offset="1" stop-color="#8c76eb"/></linearGradient>
+        </defs>
+        <circle cx="120" cy="98" r="57" fill="#8c75ff" opacity=".5" filter="url(#glow)"/>
+        <g class="orbit">
+          <ellipse cx="120" cy="98" rx="91" ry="24" transform="rotate(-20 120 98)" fill="none" stroke="url(#ring)" stroke-width="5" opacity=".8"/>
+          <circle cx="120" cy="98" r="53" fill="url(#globe)"/>
+          <g clip-path="url(#sphere)" fill="none" stroke="#c6e5ff" opacity=".17" stroke-width="5">
+            <path d="M57 86 Q110 54 181 74 M58 104 Q118 73 184 91 M65 123 Q120 96 181 111 M77 139 Q128 117 173 127"/>
+          </g>
+          <path d="M35 128 C48 141 99 132 150 112 C187 98 209 82 205 74" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="41" cy="55" r="3" fill="#bcefff"/><circle cx="194" cy="42" r="2" fill="#d5b8ff"/>
+          <path d="M185 142 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#c7c1ff"/>
+        </g>
+      </svg>
+      <div class="eyebrow"><span class="dot"></span> A cosmic greeting</div>
+      <h1 id="greeting">Hello, World!</h1>
+      <p id="message" aria-live="polite">Welcome to your little corner of the internet.</p>
+      <button id="hello" type="button">Say hello ✦</button>
+      <footer>Made for the web</footer>
+    </main>
+  </div>
+  <script>
+    const greetings = [
+      ["Hola, Mundo!", "A warm hello from the Spanish-speaking world."],
+      ["Bonjour, Monde!", "A little French greeting for your day."],
+      ["Hallo, Welt!", "Greetings from the German-speaking world."],
+      ["Hello, World!", "Welcome to your little corner of the internet."]
+    ];
+    let next = 0;
+    document.getElementById("hello").addEventListener("click", () => {
+      const [title, message] = greetings[next];
+      document.getElementById("greeting").textContent = title;
+      document.getElementById("message").textContent = message;
+      next = (next + 1) % greetings.length;
+    });
+  </script>
+</body>
+</html>
